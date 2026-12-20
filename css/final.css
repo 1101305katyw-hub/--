@@ -1,0 +1,575 @@
+/*HERO / SWIPER */
+.swiper {
+    width: 100%;
+    height: 80vh;
+    border-bottom: 4px solid var(--border);
+}
+
+.swiper-slide {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.swiper-slide h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+
+    font-family: var(--font-pixel);
+    font-size: clamp(25px, 6vw, 90px);
+    line-height: 1.8;
+    white-space: nowrap;
+    text-align: center;
+    color: #ffe8b9;
+    text-shadow:4px 4px 0 #292118,8px 8px 0 #0005;
+}
+
+/* Swiper Pagination */
+.swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--gold);
+    border: 1px solid var(--background);
+    opacity: .5;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+    box-shadow: 2px 2px 0 #0008;
+}
+
+
+/*SHARED SECTION */
+#world-map,#quest-board {
+    position: relative;
+    padding: 90px 8%;
+}
+
+#world-map h2,#quest-board h2 {
+    margin: 0 0 20px;
+    font-family: var(--font-pixel);
+    font-size: clamp(18px, 3vw, 32px);
+    line-height: 1.8;
+    text-align: center;
+    color: var(--gold);
+    text-shadow: 3px 3px 0 #0008;
+}
+
+/* 標題下方裝飾線 */
+#world-map h2::after,#quest-board h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    margin: 20px auto 0;
+    background: var(--border-light);
+}
+
+.map-hint,.quest-hint {
+    margin: 0 0 35px;
+    text-align: center;
+    font-size: 23px;
+    color: var(--muted);
+}
+
+.map-layout,.quest-container {
+    max-width: 1280px;
+    margin: auto;
+
+    display: grid;
+    align-items: start;
+    gap: 28px;
+}
+
+/*07. WORLD MAP*/
+#world-map {
+    background: var(--forest-dark);
+}
+
+.map-layout {
+    grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    border: 4px solid var(--border);
+    outline: 2px solid #151910;
+    box-shadow: 6px 6px 0 #10140f;
+}
+
+.map-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/*08. MAP POINTS*/
+.map-point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+
+    padding: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* CASTLE */
+.map-point.castle {
+    left: 21%;
+    top: 13%;
+    width: 21%;
+    height: 23%;
+}
+
+/* FOREST */
+.map-point.forest {
+    left: 84%;
+    top: 20%;
+    width: 30%;
+    height: 34%;
+}
+
+/* VILLAGE */
+.map-point.village {
+    left: 51%;
+    top: 45%;
+    width: 25%;
+    height: 28%;
+}
+
+/* COAST */
+.map-point.coast {
+    left: 12%;
+    top: 77%;
+    width: 22%;
+    height: 30%;
+}
+
+/* RUINS */
+.map-point.ruins {
+    left: 47%;
+    top: 74%;
+    width: 23%;
+    height: 21%;
+}
+
+/* CAVE */
+.map-point.cave {
+    left: 83%;
+    top: 83%;
+    width: 15%;
+    height: 16%;
+}
+
+
+/* 09. MAP HOVER */
+.map-point:hover,.map-point:focus-visible,.map-point.active {
+    z-index: 2;
+    border-color: #ffdfa0;
+    background: rgba(255, 225, 150, .1);
+    box-shadow:0 0 12px #ffda8077,inset 0 0 12px #ffda8033;
+}
+
+/* 地區名稱 */
+.map-point span {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: var(--background);
+    border: 2px solid var(--gold);
+    box-shadow: 3px 3px 0 #0008;
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: var(--text);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+}
+
+.map-point:hover span,.map-point:focus-visible span,.map-point.active span {
+    opacity: 1;
+}
+
+
+/* 10. PIXEL MARKER */
+.map-point::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 18px;
+    height: 22px;
+    background: #ffffff;
+
+    /* 像素風菱形 */
+    clip-path: polygon(
+        40% 0%,
+        60% 0%,
+        60% 20%,
+        80% 20%,
+        80% 40%,
+        100% 40%,
+        100% 60%,
+        80% 60%,
+        80% 80%,
+        60% 80%,
+        60% 100%,
+        40% 100%,
+        40% 80%,
+        20% 80%,
+        20% 60%,
+        0% 60%,
+        0% 40%,
+        20% 40%,
+        20% 20%,
+        40% 20%
+    );
+    animation: markerFloat 1.4s steps(4) infinite;
+    pointer-events: none;
+}
+
+@keyframes markerFloat {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, -10px);
+    }
+}
+
+.map-point:hover::before,.map-point:focus-visible::before,.map-point.active::before {
+    opacity: 0;
+}
+
+
+/*11. REGION INFORMATION*/
+#region-info {
+    min-width: 0;
+    min-height: 230px;
+    padding: 24px;
+
+    background: var(--forest);
+    border: 3px solid var(--border);
+    box-shadow:inset 0 0 0 2px #b89b5733,5px 5px 0 #10140f;
+    color: var(--text);
+}
+
+#region-info h3 {
+    margin: 0 0 20px;
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--gold);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+}
+
+#region-info p {
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+#region-info img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border: 2px solid var(--border);
+}
+
+/*12. QUEST BOARD*/
+#quest-board {
+    background: var(--wood);
+    border-top: 4px solid var(--border);
+}
+
+.quest-container {
+    grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+}
+
+/* 13. QUEST LIST */
+.quest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quest-list h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gold);
+}
+
+.quest-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+
+    color: var(--text);
+    font-size: 23px;
+    text-align: left;
+    box-shadow: 4px 4px 0 #18130e;
+    transition: 0.15s;
+}
+
+.quest-btn:hover,.quest-btn.active {
+    background: #51412b;
+    border-color: var(--gold);
+    transform: translateX(4px);
+}
+
+.quest-btn::after {
+    content: ">";
+    margin-left: auto;
+    color: var(--gold);
+    opacity: 0;
+}
+
+.quest-btn:hover::after,.quest-btn.active::after {
+    opacity: 1;
+}
+
+/*14. QUEST RANK */
+.rank {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+
+    background: #17171066;
+    border: 2px solid currentColor;
+    font-family: var(--font-pixel);
+    font-size: 16px;
+}
+
+.rank-c {
+    color: #83aac6;
+}
+
+.rank-b {
+    color: #b29ac9;
+}
+
+.rank-a {
+    color: #d2b46f;
+}
+
+.rank-s {
+    color: #d28270;
+}
+
+/*15. NPC DIALOGUE*/
+#quest-content {
+    min-width: 0;
+}
+
+.npc-dialog {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--panel);
+    border: 3px solid var(--border);
+
+    box-shadow:inset 0 0 0 2px #c3a66f33,5px 5px 0 #18130e;
+}
+
+.npc-dialog img {
+    display: block;
+    width: 110px;
+    height: auto;
+    flex-shrink: 0;
+    border: 3px solid var(--border-light);
+    image-rendering: pixelated;
+}
+
+.npc-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.npc-dialog h3 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--gold);
+}
+
+.npc-dialog p {
+    margin: 5px 0;
+}
+
+.npc-text > p:not(.dialog-text) {
+    color: var(--muted);
+}
+
+.dialog-text {
+    min-height: 80px;
+    padding-top: 12px;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+/* 16. QUEST DETAIL*/
+.quest-detail {
+    padding: 24px;
+
+    background: var(--panel);
+    border: 3px solid var(--border);
+
+    box-shadow:inset 0 0 0 2px #c3a66f33,5px 5px 0 #18130e;
+}
+
+.quest-detail h3 {
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--gold);
+    border-bottom: 2px solid var(--border);
+}
+
+.quest-detail p {
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+/* 17. RPG BUTTONS*/
+.accept-btn {
+    position: relative;
+    width: 100%;
+    padding: 18px 12px;
+    margin-top: 20px;
+
+    background: var(--button);
+    border: 2px solid var(--border-light);
+    color: var(--text);
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1.8;
+
+    box-shadow:inset 0 3px 0 #ffffff15,inset 0 -3px 0 #0004,4px 4px 0 #18130e;
+    transition: 0.15s;
+}
+
+.accept-btn:hover {
+    color: #fff2cf;
+    background: var(--button-hover);
+}
+
+.accept-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #18130e;
+}
+
+.accept-btn:disabled {
+    background: #404e35;
+    border-color: #7d9263;
+    color: #c4d4ad;
+    cursor: default;
+    transform: none;
+}
+
+/* Accepted Quest */
+.quest-btn.accepted {
+    border-color: #84966c;
+}
+
+.quest-btn.accepted::after {
+    content: "✓";
+    color: #a0c38c;
+    opacity: 1;
+}
+
+/* 20. RWD*/
+@media (max-width: 768px) {
+.swiper {
+    height: 60vh;
+}
+
+#world-map,#quest-board {
+    padding: 55px 5%;
+}
+
+.map-layout,.quest-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.map-point::before {
+    width: 10px;
+    height: 14px;
+}
+
+.map-point span {
+    font-size: 14px;
+    padding: 5px 7px;
+}
+
+.npc-dialog {
+    padding: 16px;
+    gap: 12px;
+}
+
+.npc-dialog img {
+    width: 75px;
+}
+
+.dialog-text {
+    font-size: 20px;
+}
+
+.quest-btn {
+    padding: 12px;
+    font-size: 20px;
+}
+
+.quest-detail,#region-info {
+    padding: 18px;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-point::before {
+        animation: none;
+        transform: translateX(-50%);
+    }
+    .quest-btn,
+    .map-point,
+    .accept-btn,
+    .view-quest {
+        transition: none;
+    }
+}

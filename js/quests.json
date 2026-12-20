@@ -1,0 +1,38 @@
+
+{
+    "forest": {
+        "title": "Whispers of the Forest",
+        "rank": "C",
+        "location": "Sacred Forest",
+        "objective": "Investigate the ancient tree.",
+        "reward": "500 Gold",
+        "dialog": "Strange whispers have been heard deep within the Sacred Forest. Could you investigate this mystery, adventurer?"
+    },
+
+    "ruins": {
+        "title": "Lost Relics",
+        "rank": "B",
+        "location": "Ancient Ruins",
+        "objective": "Recover the lost ancient relic.",
+        "reward": "1200 Gold",
+        "dialog": "An ancient stone gate has been discovered within the ruins. We need an adventurer to uncover its secrets."
+    },
+
+    "castle": {
+        "title": "The Royal Summons",
+        "rank": "A",
+        "location": "Royal Castle",
+        "objective": "Assist the royal knights.",
+        "reward": "2500 Gold",
+        "dialog": "The kingdom has issued an urgent request. The royal knights require your assistance."
+    },
+
+    "cave": {
+        "title": "Into the Abyss",
+        "rank": "S",
+        "location": "Shadow Cavern",
+        "objective": "Defeat the monster within the cavern.",
+        "reward": "5000 Gold",
+        "dialog": "A terrifying roar echoes from the depths of the cavern. Only the strongest adventurers should accept this quest."
+    }
+}

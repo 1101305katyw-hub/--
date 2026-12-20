@@ -1,0 +1,57 @@
+{
+    "mage": {
+        "name": "Selena",
+        "job": "Mage",
+        "image": "images/mage.gif",
+        "description": "掌握古代元素魔法的術士，擅長遠距離魔法攻擊。",
+        "hp": 45,
+        "atk": 95,
+        "def": 30,
+        "spd": 65,
+        "skill": "Fireball"
+    },
+    "knight": {
+        "name": "Aldric",
+        "job": "Knight",
+        "image": "images/knight.gif",
+        "description": "來自北方王國的騎士，擅長防禦與保護隊友。",
+        "hp": 95,
+        "atk": 80,
+        "def": 95,
+        "spd": 40,
+        "skill": "Shield Bash"
+    },
+    "archer": {
+        "name": "Rowan",
+        "job": "Archer",
+        "image": "images/archer.gif",
+        "description": "來自幽暗森林的弓箭手，擅長精準的遠距離攻擊。",
+        "hp": 65,
+        "atk": 80,
+        "def": 50,
+        "spd": 90,
+        "skill": "Arrow Rain"
+    },
+    "swordsman": {
+        "name": "Kael",
+        "job": "Swordsman",
+        "image": "images/swordsman.gif",
+        "description": "精通劍術的流浪冒險者，擁有出色的近戰能力。",
+        "hp": 85,
+        "atk": 90,
+        "def": 75,
+        "spd": 70,
+        "skill": "Blade Storm"
+    },
+    "cleric": {
+        "name": "Luna",
+        "job": "Cleric",
+        "image": "images/cleric.gif",
+        "description": "擁有神聖治療能力的牧師，負責治療及支援隊伍。",
+        "hp": 75,
+        "atk": 45,
+        "def": 70,
+        "spd": 50,
+        "skill": "Holy Light"
+    }
+}

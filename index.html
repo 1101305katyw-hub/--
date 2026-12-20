@@ -1,0 +1,221 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
+<title>Final</title>
+
+<!--swiper-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<!--original-->
+<link href="css/common.css" rel="stylesheet" type="text/css">
+<link href="css/final.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript" src="js/final.js"></script>
+
+<header>
+        <!--logo-->
+        <div class="logo">
+            <a href="#">
+            <img src="images/logo.jpg" alt="logo">
+            </a>
+        </div>
+        <!--menu-->
+        <div class="menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/></svg>
+        </div>
+</header> 
+
+ <!-- Navigation -->
+     <nav>
+        <a href="#world-map">World Map</a>
+        <a href="#quest-board">Quest Board</a>
+        <a href="p2.html">Guild</a>
+    </nav>
+
+    <!-- Hero / Swiper -->
+    <div class="swiper mySwiper">
+
+        <div class="swiper-wrapper">
+
+            <!-- Morning -->
+            <div class="swiper-slide">
+                <video class="slideVideo"
+                       autoplay muted loop playsinline
+                       preload="metadata">
+
+                    <source src="images/morning.mp4"
+                            type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Sunset -->
+            <div class="swiper-slide">
+                <video class="slideVideo"
+                       autoplay muted loop playsinline
+                       preload="metadata">
+
+                    <source src="images/sunset.mp4"
+                            type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Night -->
+            <div class="swiper-slide">
+                <video class="slideVideo"
+                       autoplay muted loop playsinline
+                       preload="metadata">
+
+                    <source src="images/night.mp4"
+                            type="video/mp4">
+                </video>
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+
+    </div>
+
+    <!-- World Map -->
+    <section id="world-map">
+        <h2>WORLD MAP</h2>
+        <p class="map-hint">
+            Select a location to explore.
+        </p>
+
+        <div class="map-layout">
+
+            <!-- Interactive Map -->
+            <div class="map-container">
+
+                <img src="images/map.png"
+                     class="map-img"
+                     alt="World Map">
+
+                <!-- Castle -->
+                <button class="map-point castle"
+                        data-id="castle">
+                    <span>Royal Castle</span>
+                </button>
+
+                <!-- Forest -->
+                <button class="map-point forest"
+                        data-id="forest">
+                    <span>Sacred Forest</span>
+                </button>
+
+                <!-- Village -->
+                <button class="map-point village"
+                        data-id="village">
+                    <span>Dawn Village</span>
+                </button>
+
+                <!-- Coast -->
+                <button class="map-point coast"
+                        data-id="coast">
+                    <span>Crystal Coast</span>
+                </button>
+
+                <!-- Ruins -->
+                <button class="map-point ruins"
+                        data-id="ruins">
+                    <span>Ancient Ruins</span>
+                </button>
+
+                <!-- Cave -->
+                <button class="map-point cave"
+                        data-id="cave">
+                    <span>Shadow Cavern</span>
+                </button>
+            </div>
+
+            <!-- Region Information / Ajax -->
+            <div id="region-info">
+                <h3 id="region-title">Explore the World</h3>
+                <img id="region-img" src="images/map.png" alt="Region">
+                <p id="region-level"></p>
+                <p id="region-description">Choose a location on the map.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quest Board -->
+    <section id="quest-board">     
+        <h2>QUEST BOARD</h2>
+        <p class="quest-hint">Choose your next adventure.</p>
+        
+        <div class="quest-container">
+            <!-- 左側任務清單 -->
+            <div class="quest-list">
+                <h3>AVAILABLE QUESTS</h3>
+
+                <button class="quest-btn" data-id="forest">
+                    <span class="rank rank-c">C</span>
+                    Whispers of the Forest
+                </button>
+
+                <button class="quest-btn" data-id="ruins">
+                    <span class="rank rank-b">B</span>
+                    Lost Relics
+                </button>
+
+                <button class="quest-btn" data-id="castle">
+                    <span class="rank rank-a">A</span>
+                 The Royal Summons
+                </button>
+
+               <button class="quest-btn" data-id="cave">
+                 <span class="rank rank-s">S</span>
+                 Into the Abyss
+              </button>
+
+            </div>
+            
+            <!-- 右側任務內容 -->
+            <div id="quest-content">
+                <!-- NPC 對話 -->
+                <div class="npc-dialog">
+                    <img src="images/npc.jpg" alt="Guild Receptionist">
+                 <div class="npc-text">
+                    <h3>Elena</h3>
+                    <p>Guild Receptionist</p>
+
+                    <p class="dialog-text" id="quest-dialog">
+                        Welcome, adventurer!
+                        Please choose a quest.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 任務詳細資訊 -->
+            <div class="quest-detail">
+                <h3 id="quest-title"></h3>
+                <p>Rank: <span id="quest-rank"></span></p>
+                <p>Location: <span id="quest-location"></span></p>
+                <p>Objective: <span id="quest-objective"></span></p>
+                <p>Reward: <span id="quest-reward"></span></p>
+
+                <button class="accept-btn">ACCEPT QUEST</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Back to Top -->
+    <div class="totopbt">
+        <a href="#gototop">TOP</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 此為課堂學習使用。
+    </footer>
+
+</body>
+</html>

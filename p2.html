@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
+<title>Final</title>
+
+<!--swiper-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<!--original-->
+<link href="css/common.css" rel="stylesheet" type="text/css">
+<link href="css/final2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript" src="js/final2.js"></script>
+<body id="gototop">
+
+    <!-- HEADER -->
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.jpg" alt="Logo">
+            </a>
+        </div>
+
+        <!-- Menu -->
+        <div class="menu">
+            <svg xmlns="http://www.w3.org/2000/svg"viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"stroke="currentColor"/></svg>
+        </div>
+    </header>
+
+    <!-- NAVIGATION / AJAX -->
+    <nav>
+        <a href="index.html#world-map">World Map</a>
+        <a href="index.html#quest-board">Quest Board</a>
+        <a href="p2.html">Guild</a>
+    </nav>
+
+    <!-- HERO / SWIPER -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="images/h2.gif"alt="Adventurers Guild">
+            </div>
+
+            <div class="swiper-slide">
+                <img src="images/h2-1.gif"alt="Guild Tavern">
+            </div>
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- CHARACTER -->
+    <section class="character" id="characters">
+        <h2>ADVENTURERS</h2>
+        <p class="character-hint">Choose your character.</p>
+
+        <!-- CHARACTER LIST -->
+        <aside>
+            <button class="list" data-file="mage">
+                Mage
+            </button>
+
+            <button class="list" data-file="knight">
+                Knight
+            </button>
+
+            <button class="list" data-file="archer">
+                Archer
+            </button>
+
+            <button class="list" data-file="swordsman">
+                Swordsman
+            </button>
+
+            <button class="list" data-file="cleric">
+                Cleric
+            </button>
+        </aside>
+
+        <!-- CHARACTER INFORMATION / AJAX -->
+        <article>
+            <div class="content character-image"></div>
+            <div class="content character-info"></div>
+            <div class="content character-stats"></div>
+        </article>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <div class="totopbt">
+        <a href="#gototop">TOP</a>
+    </div>
+
+    <!-- FOOTER / AJAX -->
+    <footer>
+        &copy; 此為課堂學習使用。
+    </footer>
+
+</body>
+</html>
