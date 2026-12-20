@@ -4,41 +4,41 @@
         "title": "Royal Castle",
         "image": "images/castle.png",
         "level": "Lv. 15 - 20",
-        "description": "The royal capital and home of the kingdom's knights.",
+        "description": "The royal capital and home of the kingdom's knights."
     },
 
     "forest": {
         "title": "Sacred Forest",
         "image": "images/forest.png",
         "level": "Lv. 5 - 10",
-        "description": "An ancient forest filled with mysterious magical energy.",
+        "description": "An ancient forest filled with mysterious magical energy."
     },
 
     "village": {
         "title": "Dawn Village",
         "image": "images/village.png",
         "level": "Lv. 1 - 5",
-        "description": "A peaceful village where adventurers begin their journey.",
+        "description": "A peaceful village where adventurers begin their journey."
     },
 
     "coast": {
         "title": "Crystal Coast",
         "image": "images/coast.png",
         "level": "Lv. 5 - 10",
-        "description": "A quiet coastline filled with shimmering crystals.",
+        "description": "A quiet coastline filled with shimmering crystals."
     },
 
     "ruins": {
         "title": "Ancient Ruins",
         "image": "images/ruins.png",
         "level": "Lv. 10 - 15",
-        "description": "The forgotten remains of an ancient civilization.",
+        "description": "The forgotten remains of an ancient civilization."
     },
 
     "cave": {
         "title": "Shadow Cavern",
         "image": "images/cave.png",
         "level": "Lv. 20 - 30",
-        "description": "A dangerous cavern inhabited by powerful monsters.",
+        "description": "A dangerous cavern inhabited by powerful monsters."
     }
 }
