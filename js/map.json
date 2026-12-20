@@ -1,44 +1,43 @@
-
 {
     "castle": {
         "title": "Royal Castle",
         "image": "images/castle.png",
         "level": "Lv. 15 - 20",
-        "description": "The royal capital and home of the kingdom's knights."
+        "description": "王國的核心與皇家騎士團的駐地。宏偉的城牆守護著王室的榮耀，也隱藏著無數尚未揭開的秘密。"
     },
 
     "forest": {
         "title": "Sacred Forest",
         "image": "images/forest.png",
         "level": "Lv. 5 - 10",
-        "description": "An ancient forest filled with mysterious magical energy."
+        "description": "一座蘊藏神祕魔力的古老森林。傳說森林深處的巨樹守護著自然之力，等待有緣的冒險者前來探索。"
     },
 
     "village": {
         "title": "Dawn Village",
         "image": "images/village.png",
         "level": "Lv. 1 - 5",
-        "description": "A peaceful village where adventurers begin their journey."
+        "description": "一座寧靜祥和的小村莊，也是無數冒險者踏上旅程的起點。在這裡稍作休息，準備迎接未知的冒險。"
     },
 
     "coast": {
         "title": "Crystal Coast",
         "image": "images/coast.png",
         "level": "Lv. 5 - 10",
-        "description": "A quiet coastline filled with shimmering crystals."
+        "description": "伴隨海浪與微風的寧靜海岸，散落著閃耀微光的神祕水晶。據說潮汐退去時，便能發現大海留下的珍寶。"
     },
 
     "ruins": {
         "title": "Ancient Ruins",
         "image": "images/ruins.png",
         "level": "Lv. 10 - 15",
-        "description": "The forgotten remains of an ancient civilization."
+        "description": "被歲月遺忘的古代文明遺跡。殘破的石柱與神祕的石門，彷彿訴說著一段早已失落的歷史。"
     },
 
     "cave": {
         "title": "Shadow Cavern",
         "image": "images/cave.png",
         "level": "Lv. 20 - 30",
-        "description": "A dangerous cavern inhabited by powerful monsters."
+        "description": "隱藏於險峻山脈深處的幽暗洞穴，棲息著強大而危險的魔物。唯有做好萬全準備的冒險者，才敢踏入這片未知領域。"
     }
 }

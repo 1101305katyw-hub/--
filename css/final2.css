@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 
 /* 01. SWIPER / GUILD HERO */
 .swiper {
@@ -14,6 +15,22 @@
     align-items: center;
 }
 
+.swiper-slide h1 {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+    white-space: nowrap;
+    text-align: center;
+
+    color: var(--gold);
+    font-family: var(--font-pixel);
+    font-size: 50px;
+    text-shadow: 2px 2px 0 #0008;
+}
+
 .swiper-slide img {
     display: block;
     width: 100%;
@@ -22,21 +39,64 @@
     object-position: center bottom;
 }
 
-/* Pagination */
+/* NAVIGATION ARROWS */
+.swiper-button-next,.swiper-button-prev {
+    width: 42px;
+    height: 42px;
+    background: rgba(30, 35, 25, 0.7);
+    border: 2px solid var(--border-light);
+    color: var(--gold);
+    box-shadow: 3px 3px 0 #0006;
+    transition: 0.2s;
+}
+
+/* Cancel default arrow icons */
+.swiper-button-next svg,.swiper-button-prev svg {
+    display: none;
+}
+
+/* Custom arrows */
+.swiper-button-prev::after {
+    content: "<";
+    font-family: var(--font-pixel);
+    font-size: 15px;
+}
+
+.swiper-button-next::after {
+    content: ">";
+    font-family: var(--font-pixel);
+    font-size: 15px;
+}
+
+.swiper-button-next:hover,.swiper-button-prev:hover {
+    background: var(--button-hover);
+    border-color: var(--gold);
+}
+
+.swiper-button-next:active,.swiper-button-prev:active {
+    box-shadow: 1px 1px 0 #0006;
+}
+
+/* PAGINATION */
+.swiper-pagination {
+    bottom: 25px !important;
+}
+
 .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 0;
     background: var(--gold);
-    border: 1px solid var(--background);
-    opacity: 0.5;
+    opacity: 0.4;
+    box-shadow: 2px 2px 0 #0008;
+    transition: 0.3s;
 }
 
 .swiper-pagination-bullet-active {
+    width: 28px;
+    background: #ffe0a2;
     opacity: 1;
-    box-shadow: 2px 2px 0 #0008;
 }
-
 
 /* 02. CHARACTER SECTION */
 .character {
@@ -173,6 +233,8 @@
     margin-top: 24px;
     font-size: 23px;
     line-height: 1.5;
+    font-family:chiron-go-round-tc, sans-serif;
+    font-size: 20px;
 }
 
 /* 07. CHARACTER ATTRIBUTES*/
@@ -289,8 +351,25 @@
 
 /*11. RWD */
 @media (max-width: 768px) {
-    .swiper {
-        height: 50vh;
+    /*swiper*/
+    .swiper{
+     height: 60vh;
+    }
+
+    .swiper-slide h1{
+     top:30%;
+     font-size: 20px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 28px;
+        height: 32px;
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 10px;
     }
 
     .character {

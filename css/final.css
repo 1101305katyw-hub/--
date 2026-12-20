@@ -1,18 +1,23 @@
-/*HERO / SWIPER */
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
+
+/*  SWIPER*/
 .swiper {
     width: 100%;
     height: 80vh;
+    background: var(--background);
     border-bottom: 4px solid var(--border);
 }
 
 .swiper-slide {
     position: relative;
+    overflow: hidden;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
-.swiper-slide video {
+/* 02. HERO MEDIA*/
+.swiper-slide video,.swiper-slide img {
     display: block;
     width: 100%;
     height: 100%;
@@ -20,35 +25,132 @@
     object-position: center;
 }
 
-.swiper-slide h1 {
+/*03. DARK OVERLAY */
+.swiper-slide::after {
+    content: "";
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
-
-    font-family: var(--font-pixel);
-    font-size: clamp(25px, 6vw, 90px);
-    line-height: 1.8;
-    white-space: nowrap;
-    text-align: center;
-    color: #ffe8b9;
-    text-shadow:4px 4px 0 #292118,8px 8px 0 #0005;
+    inset: 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(15, 20, 13, 0.65),
+            transparent 85%
+        ),
+        linear-gradient(
+            to top,
+            rgba(15, 20, 13, 0.6),
+            transparent 55%
+        );
+    pointer-events: none;
+    z-index: 1;
 }
 
-/* Swiper Pagination */
+/*04. HERO TEXT*/
+.hero-text {
+    position: absolute;
+    left: 10%;
+    bottom: 20%;
+    z-index: 2;
+    max-width: 75%;
+    color: var(--text);
+}
+
+.hero-text h1 {
+    margin: 0 0 20px;
+    font-family: var(--font-pixel);
+    font-size: clamp(22px, 4vw, 60px);
+    line-height: 1.7;
+    letter-spacing: 2px;
+    color: #f5e3b5;
+    text-shadow:
+        3px 3px 0 #292118,
+        6px 6px 0 #0006;
+    white-space: normal;
+}
+
+.hero-text p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(20px, 2.5vw, 32px);
+    color: #e6d1a5;
+    text-shadow: 2px 2px 0 #0008;
+}
+
+
+/* HERO TEXT ANIMATION */
+.hero-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.8s,
+        transform 0.8s;
+}
+
+.swiper-slide-active .hero-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+/* NAVIGATION ARROWS */
+.swiper-button-next,.swiper-button-prev {
+    width: 42px;
+    height: 42px;
+    background: rgba(30, 35, 25, 0.7);
+    border: 2px solid var(--border-light);
+    color: var(--gold);
+    box-shadow: 3px 3px 0 #0006;
+    transition: 0.2s;
+}
+
+/* Cancel default arrow icons */
+.swiper-button-next svg,.swiper-button-prev svg {
+    display: none;
+}
+
+/* Custom arrows */
+.swiper-button-prev::after {
+    content: "<";
+    font-family: var(--font-pixel);
+    font-size: 15px;
+}
+
+.swiper-button-next::after {
+    content: ">";
+    font-family: var(--font-pixel);
+    font-size: 15px;
+}
+
+.swiper-button-next:hover,.swiper-button-prev:hover {
+    background: var(--button-hover);
+    border-color: var(--gold);
+}
+
+.swiper-button-next:active,.swiper-button-prev:active {
+    box-shadow: 1px 1px 0 #0006;
+}
+
+/* PAGINATION */
+.swiper-pagination {
+    bottom: 25px !important;
+}
+
 .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 0;
     background: var(--gold);
-    border: 1px solid var(--background);
-    opacity: .5;
+    opacity: 0.4;
+    box-shadow: 2px 2px 0 #0008;
+    transition: 0.3s;
 }
 
 .swiper-pagination-bullet-active {
+    width: 28px;
+
+    background: #ffe0a2;
+
     opacity: 1;
-    box-shadow: 2px 2px 0 #0008;
 }
 
 
@@ -285,6 +387,8 @@
 #region-info p {
     margin: 12px 0;
     line-height: 1.4;
+    font-family:chiron-go-round-tc, sans-serif;
+    font-size: 18px;
 }
 
 #region-info img {
@@ -438,6 +542,8 @@
     padding-top: 12px;
     font-size: 23px;
     line-height: 1.4;
+    font-family:chiron-go-round-tc, sans-serif;
+    font-size: 18px;
 }
 
 /* 16. QUEST DETAIL*/
@@ -515,8 +621,35 @@
 /* 20. RWD*/
 @media (max-width: 768px) {
 .swiper {
-    height: 60vh;
-}
+        height: 60vh;
+    }
+
+    .hero-text {
+        left: 12%;
+        bottom: 20%;
+
+        max-width: 76%;
+    }
+
+    .hero-text h1 {
+        font-size: 22px;
+        line-height: 1.8;
+    }
+
+    .hero-text p {
+        font-size: 20px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 28px;
+        height: 32px;
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 10px;
+    }
 
 #world-map,#quest-board {
     padding: 55px 5%;
@@ -559,17 +692,4 @@
     padding: 18px;
 }
 
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .map-point::before {
-        animation: none;
-        transform: translateX(-50%);
-    }
-    .quest-btn,
-    .map-point,
-    .accept-btn,
-    .view-quest {
-        transition: none;
-    }
 }
