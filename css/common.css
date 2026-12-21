@@ -91,8 +91,8 @@ header {
 
 .logo img {
     display: inline-block;
-    width: clamp(80px, 9vw, 150px);
-    padding: 15px 0;
+    width: clamp(80px, 9vw, 120px);
+    padding: 8px 0;
     image-rendering: pixelated;
 }
 

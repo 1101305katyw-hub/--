@@ -91,7 +91,7 @@ $(".map-point").click(function () {
                     $("#region-img").attr("src", info.image);
                     $("#region-level").text(info.level);
                     $("#region-description").text(info.description);
-                    $(this).fadeIn(300);
+                    $(this).fadeIn(200);
                 });
         },
 
